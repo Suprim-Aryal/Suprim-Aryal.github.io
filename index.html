@@ -1,49 +1,82 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Academic & Professional Portfolio of Suprim Babu Aryal — Senior Associate .NET Developer & Data-Intensive Systems Engineer." />
-  <title>Suprim Babu Aryal | Academic CV & Systems Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Academic CV & Systems Engineering Portfolio of Suprim Babu Aryal — Senior Associate .NET Developer, Data-Intensive Systems Engineer, and creator of Chulo."
+  />
+  <title>Suprim Babu Aryal | Systems Engineer &amp; Academic Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("suprim_portfolio_theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <style>
-    :root {
-      --bg-primary: #fafafa;
-      --bg-secondary: #ffffff;
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121722;
+      --bg-surface: #171d2b;
+      --bg-subtle: #1e2638;
+      --bg-header: rgba(11, 14, 20, 0.88);
+      --text-primary: #f4f6fa;
+      --text-secondary: #c5cedd;
+      --text-muted: #8b96ab;
+      --accent-primary: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-warm: #e09f3e;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-warm-soft: rgba(224, 159, 62, 0.14);
+      --border-subtle: rgba(244, 246, 250, 0.10);
+      --border-strong: rgba(56, 189, 248, 0.35);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-8: 64px;
+      --max-width: 1120px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #eef2f7;
+      --bg-surface: #ffffff;
       --bg-subtle: #f1f5f9;
+      --bg-header: rgba(248, 250, 252, 0.90);
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
-      --accent-primary: #1e293b;
-      --accent-highlight: #0284c7;
-      --accent-soft: #e0f2fe;
-      --border-color: #e2e8f0;
-      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --card-shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --max-width: 1040px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+      --accent-primary: #0369a1;
+      --accent-hover: #075985;
+      --accent-warm: #b45309;
+      --accent-soft: rgba(3, 105, 161, 0.10);
+      --accent-warm-soft: rgba(180, 83, 9, 0.10);
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(3, 105, 161, 0.35);
     }
 
-    [data-theme="dark"] {
-      --bg-primary: #0b0f19;
-      --bg-secondary: #111827;
-      --bg-subtle: #1e293b;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-primary: #f8fafc;
-      --accent-highlight: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --border-color: #1e293b;
-      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --card-shadow-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-    }
-
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -59,117 +92,161 @@
       color: var(--text-primary);
       line-height: 1.65;
       font-size: 16px;
-      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 280ms ease, color 280ms ease;
     }
 
-    /* Top Navigation */
+    a {
+      color: inherit;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--accent-primary);
+      color: #0b0e14;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: 8px;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    /* Sticky Header */
     header.site-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(250, 250, 250, 0.88);
+      background-color: var(--bg-header);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    [data-theme="dark"] header.site-nav {
-      background-color: rgba(11, 15, 25, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 280ms ease, border-color 280ms ease;
     }
 
     .nav-container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 16px;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--accent-highlight);
-      display: inline-block;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 24px;
       list-style: none;
-      flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.2s ease;
+      transition: color 180ms ease;
     }
 
     .nav-links a:hover {
-      color: var(--accent-highlight);
+      color: var(--accent-primary);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 8px;
     }
 
-    .btn-icon, .btn-outline {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      padding: 0.45rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
     }
 
-    .btn-icon:hover, .btn-outline:hover {
-      border-color: var(--accent-highlight);
-      color: var(--accent-highlight);
+    .btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent-primary);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #0b0e14;
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #0b0e14;
+    }
+
+    [data-theme="light"] .btn-primary:hover {
+      color: #ffffff;
     }
 
     /* Main Container */
     main {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+      padding: 40px 24px 80px;
     }
 
-    /* Hero / Academic Header */
+    /* Hero Section */
     .hero {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
-      box-shadow: var(--card-shadow);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 56px;
     }
 
     .hero-top {
@@ -177,36 +254,38 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 1.5rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 1.75rem;
-      margin-bottom: 1.75rem;
+      gap: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 32px;
+      margin-bottom: 32px;
     }
 
-    .hero-badge {
+    .eyebrow {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-highlight);
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
       background: var(--accent-soft);
-      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 16px;
       font-weight: 600;
     }
 
     .hero h1 {
-      font-size: 2.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 0.45rem;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.5vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 12px;
     }
 
     .hero-subtitle {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--text-secondary);
       font-weight: 500;
     }
@@ -214,115 +293,287 @@
     .contact-list {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
       color: var(--text-secondary);
       text-align: right;
     }
 
     .contact-list a {
-      color: var(--text-secondary);
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: color 180ms ease;
     }
 
     .contact-list a:hover {
-      color: var(--accent-highlight);
+      color: var(--accent-primary);
       text-decoration: underline;
     }
 
     .hero-summary {
       color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 1.75rem;
-      text-align: justify;
+      font-size: 1.02rem;
+      max-width: 78ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-summary strong {
+      color: var(--text-primary);
     }
 
     /* Key Metrics Strip */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
+      gap: 16px;
     }
 
     .metric-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 20px;
     }
 
     .metric-value {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--accent-highlight);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-primary);
       font-family: var(--font-mono);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .metric-label {
       font-size: 0.84rem;
       color: var(--text-secondary);
-      margin-top: 0.25rem;
+      margin-top: 6px;
     }
 
-    /* Section Styling */
+    /* Sections */
     section {
-      margin-bottom: 2.75rem;
-      scroll-margin-top: 4.5rem;
+      margin-bottom: 56px;
+      scroll-margin-top: 88px;
     }
 
     .section-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 1.25rem;
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 0.55rem;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
     }
 
     .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
     .section-tag {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
-      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    /* Research & Data Science Alignment Grid */
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Featured Flagship Project Split Card (Chulo) */
+    .flagship-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      border-color: rgba(224, 159, 62, 0.38);
+      padding: 28px;
+    }
+
+    .flagship-card:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .flagship-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-warm-soft);
+      color: var(--accent-warm);
+      border: 1px solid rgba(224, 159, 62, 0.40);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .flagship-media {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0d0b0a;
+    }
+
+    .flagship-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .flagship-caption {
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #c8bca9;
+      background: #14110f;
+      border-top: 1px solid rgba(246, 239, 228, 0.10);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-org {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-top: 2px;
+    }
+
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .role-progression {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-pill {
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .role-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    ul.achievement-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.achievement-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    ul.achievement-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    ul.achievement-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tech-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* Grids */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
 
     .pillar-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.35rem;
-      box-shadow: var(--card-shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 200ms ease, border-color 200ms ease;
     }
 
     .pillar-card:hover {
       transform: translateY(-2px);
-      box-shadow: var(--card-shadow-hover);
+      border-color: var(--border-strong);
     }
 
     .pillar-title {
       font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 8px;
       color: var(--text-primary);
     }
 
@@ -331,184 +582,111 @@
       color: var(--text-secondary);
     }
 
-    /* Cards & Timeline Items */
-    .card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.6rem;
-      margin-bottom: 1.15rem;
-      box-shadow: var(--card-shadow);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .card-org {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--accent-highlight);
-    }
-
-    .card-date {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .role-progression {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .role-pill {
-      font-size: 0.8rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-color);
-    }
-
-    .role-pill.active {
-      background: var(--accent-soft);
-      color: var(--accent-highlight);
-      border-color: var(--accent-highlight);
-      font-weight: 600;
-    }
-
-    ul.achievement-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    ul.achievement-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-
-    ul.achievement-list li::before {
-      content: "▹";
-      position: absolute;
-      left: 0;
-      color: var(--accent-highlight);
-      font-weight: bold;
-    }
-
-    ul.achievement-list li strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Technical Skills Matrix */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
 
     .skill-group {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      box-shadow: var(--card-shadow);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
     }
 
     .skill-group-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
     }
 
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 8px;
     }
 
     .skill-tag {
-      font-size: 0.84rem;
-      padding: 0.3rem 0.7rem;
-      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      background: var(--bg-secondary);
       color: var(--text-primary);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
       font-weight: 500;
     }
 
-    /* Two-column layout for Certifications & Community */
     .split-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
     }
 
-    /* Footer */
     footer {
-      border-top: 1px solid var(--border-color);
-      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 24px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 720px) {
-      .hero {
-        padding: 1.5rem;
-      }
-      .hero h1 {
-        font-size: 1.85rem;
-      }
-      .contact-list {
-        text-align: left;
+    @media (max-width: 860px) {
+      .flagship-card {
+        grid-template-columns: 1fr;
       }
       .nav-links {
         display: none;
       }
     }
 
-    /* Print Stylesheet for direct Academic CV export */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px;
+      }
+      .contact-list {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media print {
-      header.site-nav, .nav-actions, footer {
+      header.site-nav,
+      .nav-actions,
+      footer,
+      .flagship-media {
         display: none !important;
       }
       body {
         background: #ffffff;
         color: #000000;
-        font-size: 11pt;
+        font-size: 10.5pt;
       }
       main {
         max-width: 100%;
         padding: 0;
       }
-      .hero, .card, .pillar-card, .skill-group {
-        box-shadow: none !important;
+      .flagship-card {
+        grid-template-columns: 1fr;
+      }
+      .hero,
+      .card,
+      .pillar-card,
+      .skill-group {
         border: 1px solid #cbd5e1 !important;
         break-inside: avoid;
       }
@@ -516,51 +694,67 @@
   </style>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar -->
   <header class="site-nav">
     <div class="nav-container">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        Suprim Babu Aryal
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span>Suprim Babu Aryal</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#alignment">Research &amp; Data Focus</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Technical Skills</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-      </ul>
+
+      <nav aria-label="Primary sections">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#alignment">Data Focus</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+        </ul>
+      </nav>
+
       <div class="nav-actions">
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme">
-          <span id="themeIcon">🌙</span> <span id="themeText">Dark</span>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeText">Light Mode</span>
         </button>
-        <button class="btn-outline" onclick="window.print()" type="button">
-          🖨️ Print / Save PDF
+        <button class="btn btn-primary" onclick="window.print()" type="button">
+          Print CV
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero / Academic Profile Section -->
-    <div class="hero">
+    <!-- Hero / Executive Academic & Engineering Profile -->
+    <section class="hero" aria-labelledby="hero-name">
       <div class="hero-top">
         <div>
-          <span class="hero-badge">Academic Curriculum Vitae &amp; Portfolio</span>
-          <h1>Suprim Babu Aryal</h1>
-          <p class="hero-subtitle">Senior Associate .NET Developer &amp; Data-Intensive Systems Engineer</p>
+          <span class="eyebrow">Academic CV &amp; Systems Engineering Portfolio</span>
+          <h1 id="hero-name">Suprim Babu Aryal</h1>
+          <p class="hero-subtitle">
+            Senior Associate .NET Developer &amp; Data-Intensive Systems Engineer
+          </p>
         </div>
         <div class="contact-list">
-          <span>📍 Kathmandu, Nepal</span>
-          <a href="mailto:suprimaryal5@gmail.com">✉️ suprimaryal5@gmail.com</a>
-          <a href="https://linkedin.com/in/suprim-aryal/" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/suprim-aryal/</a>
+          <span>Kathmandu, Nepal</span>
+          <a href="mailto:suprimaryal5@gmail.com">suprimaryal5@gmail.com</a>
+          <a href="https://linkedin.com/in/suprim-aryal/" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/suprim-aryal
+          </a>
+          <a href="https://github.com/Suprim-Aryal" target="_blank" rel="noopener noreferrer">
+            github.com/Suprim-Aryal
+          </a>
         </div>
       </div>
 
       <p class="hero-summary">
-        Results-driven Software Engineer with <strong>4.5+ years of experience</strong> architecting high-availability enterprise applications, scalable RESTful APIs, and optimized relational database systems using C#, ASP.NET Core, and Microsoft SQL Server. Adept at managing large-scale transactional datasets, automating diagnostic and analytical workflows, and enforcing strict data integrity and security governance for mission-critical financial and enterprise platforms. 
+        Results-driven Software Engineer with <strong>4.5+ years of experience</strong> architecting
+        high-availability enterprise applications, scalable RESTful APIs, and optimized relational
+        database systems using C#, ASP.NET Core, Python/FastAPI, and PostgreSQL / Microsoft SQL
+        Server. Adept at managing large-scale transactional datasets, automating diagnostic and
+        analytical workflows, and enforcing strict multi-tenant data isolation and security governance
+        for mission-critical platforms.
       </p>
 
       <div class="metrics-grid">
@@ -581,71 +775,110 @@
           <div class="metric-label">SQL Query &amp; API Throughput Improvement</div>
         </div>
       </div>
-    </div>
-
-    <!-- Academic Alignment with OsloMet Data Science -->
-    <section id="alignment">
-      <div class="section-header">
-        <h2 class="section-title">Academic &amp; Data Science Focus Areas</h2>
-        <span class="section-tag">OsloMet M.Sc. Alignment</span>
-      </div>
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <h3 class="pillar-title">1. Big Data &amp; Database Architecture</h3>
-          <p class="pillar-desc">
-            Practical experience designing normalized relational schemas, tuning complex SQL queries, indexing high-volume tables, and ensuring low-latency execution across large enterprise datasets.
-          </p>
-        </div>
-        <div class="pillar-card">
-          <h3 class="pillar-title">2. Automated Analysis &amp; Tooling</h3>
-          <p class="pillar-desc">
-            Proven capability in programming reusable software tools, declarative LINQ data transformations, automated error recovery pipelines, and structured telemetry/logging systems.
-          </p>
-        </div>
-        <div class="pillar-card">
-          <h3 class="pillar-title">3. Data Governance, Ethics &amp; Security</h3>
-          <p class="pillar-desc">
-            Deep commitment to data protection, automated schema validation, defensive programming, and regulatory compliance within sensitive client-facing insurance and transactional systems.
-          </p>
-        </div>
-        <div class="pillar-card">
-          <h3 class="pillar-title">4. Mathematical &amp; Algorithmic Rigor</h3>
-          <p class="pillar-desc">
-            Strong academic grounding in computer science algorithms, distributed systems, and mathematical instruction, translating theoretical methods into reliable production software.
-          </p>
-        </div>
-      </div>
     </section>
 
-    <!-- Education -->
-    <section id="education">
+    <!-- Featured Systems & Full-Stack Projects (Including Chulo) -->
+    <section id="projects" aria-labelledby="projects-heading">
       <div class="section-header">
-        <h2 class="section-title">Education &amp; Academic Background</h2>
-        <span class="section-tag">01 / Academic</span>
+        <h2 id="projects-heading" class="section-title">Featured Systems &amp; Architecture Projects</h2>
+        <span class="section-tag">01 / Flagship Work</span>
       </div>
-      <div class="card">
+
+      <!-- NEW: Chulo -->
+      <article class="card flagship-card">
+        <div>
+          <span class="flagship-badge">New · Multi-Tenant Hospitality Platform</span>
+          <div class="card-header" style="margin-bottom: 10px;">
+            <div>
+              <h3 class="card-title">Chulo (चुलो) — QR Table Ordering, KDS &amp; Counter POS</h3>
+              <p class="card-org" style="color: var(--accent-warm);">
+                Contemporary Nepali Restaurant &amp; Multi-Tenant SaaS Architecture
+              </p>
+            </div>
+          </div>
+
+          <ul class="achievement-list">
+            <li>
+              <strong>PostgreSQL Row-Level Security (RLS):</strong> Enforced strict multi-tenant
+              isolation across 15+ tenant tables using transaction-local
+              <code>app.tenant_id</code> policies and a non-superuser runtime database role.
+            </li>
+            <li>
+              <strong>Real-Time Kitchen &amp; Counter Sync:</strong> Engineered pre-handshake
+              single-use Redis WebSocket tickets, Redis Pub/Sub event fan-out across 5 kitchen
+              stations, and sliding-window rate limiting.
+            </li>
+            <li>
+              <strong>Financial &amp; Auth Hardening:</strong> Built minor-unit (<em>paisa</em>)
+              consolidated table billing with <code>Idempotency-Key</code> guards, Argon2 password
+              hashing, rotating HttpOnly refresh token families, and CSRF double-submit protection.
+            </li>
+            <li>
+              <strong>Editorial Scroll-Driven Experience:</strong> Crafted an Apple-style 60-frame
+              scroll-animated landing showcase in Next.js 15 &amp; TypeScript with Dark/Light
+              theme tokens and full <code>prefers-reduced-motion</code> compliance.
+            </li>
+          </ul>
+
+          <div class="tech-row">
+            <span class="tech-chip">FastAPI (Async)</span>
+            <span class="tech-chip">PostgreSQL 16 RLS</span>
+            <span class="tech-chip">Redis 7 + ARQ</span>
+            <span class="tech-chip">Next.js 15 + TypeScript</span>
+            <span class="tech-chip">WebSockets</span>
+            <span class="tech-chip">Docker Compose</span>
+          </div>
+        </div>
+
+        <figure class="flagship-media">
+          <img
+            src="images/chulo-preview.jpg"
+            alt="Chulo Nepali culinary showcase featuring hammered brass thali platter, steaming momo, and Himalayan spices"
+            loading="lazy"
+          />
+          <figcaption class="flagship-caption">
+            Chulo · Patan Chiya &amp; Chulo (NPR / Asia/Kathmandu)
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Existing: Bus-Sewa -->
+      <article class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">Bachelor of Science in Computer Science and Information Technology (B.Sc. CSIT)</h3>
-            <p class="card-org">Patan Multiple Campus, Tribhuvan University — Kathmandu, Nepal</p>
+            <h3 class="card-title">Bus-Sewa Enterprise Management System</h3>
+            <p class="card-org">Full-Stack Data-Intensive Transactional Platform</p>
           </div>
-          <span class="card-date">07/2017 – 07/2021</span>
+          <span class="card-date">Enterprise Architecture</span>
         </div>
         <ul class="achievement-list">
-          <li><strong>Core Academic Focus:</strong> Software engineering methodologies, relational database design and management, algorithms and data structures, and distributed systems architecture.</li>
-          <li><strong>Quantitative &amp; Systems Foundation:</strong> Completed rigorous coursework integrating statistical methods, discrete mathematics, systems programming in C, and object-oriented software design.</li>
+          <li>
+            <strong>Data-Intensive Workflow Engineering:</strong> Architected a full-stack
+            enterprise web application engineered to process high-concurrency transactional business
+            workflows with strict consistency guarantees.
+          </li>
+          <li>
+            <strong>Relational Schema &amp; High-Throughput Query Design:</strong> Designed
+            normalized SQL schemas and high-throughput query interfaces, cutting end-to-end
+            transaction processing times by <strong>50%</strong>.
+          </li>
+          <li>
+            <strong>Automated Data Validation &amp; Resilience:</strong> Implemented modular service
+            layers, automated input/state validation pipelines, and secure RESTful API endpoints to
+            safeguard transactional data integrity.
+          </li>
         </ul>
-      </div>
+      </article>
     </section>
 
     <!-- Professional Experience -->
-    <section id="experience">
+    <section id="experience" aria-labelledby="experience-heading">
       <div class="section-header">
-        <h2 class="section-title">Professional Engineering Experience</h2>
+        <h2 id="experience-heading" class="section-title">Professional Engineering Experience</h2>
         <span class="section-tag">02 / Industry</span>
       </div>
 
-      <div class="card">
+      <article class="card">
         <div class="card-header">
           <div>
             <h3 class="card-title">Foneinsure Pvt. Ltd.</h3>
@@ -662,44 +895,120 @@
         </div>
 
         <ul class="achievement-list">
-          <li><strong>High-Availability Enterprise Systems &amp; Data Governance:</strong> Spearheaded full-lifecycle development for mission-critical enterprise web applications, enforcing strict compliance with data-integrity, security, and system availability standards.</li>
-          <li><strong>Database Optimization &amp; Large Dataset Querying:</strong> Refactored data access layers and optimized complex Microsoft SQL Server queries, stored procedures, and indexing strategies, achieving a <strong>25% improvement</strong> in page load speeds and API response latency during peak production loads.</li>
-          <li><strong>Automated Diagnostic Tooling &amp; Fault Tolerance:</strong> Engineered automated error recovery workflows and structured logging mechanisms in C#, enhancing application resilience and reducing maintenance/debugging turnaround time by <strong>40%</strong>.</li>
-          <li><strong>High-Performance API Architecture:</strong> Designed and consumed scalable RESTful Web APIs using ASP.NET Core, enabling reliable data exchange across distributed third-party and client-facing services.</li>
-          <li><strong>Code Quality &amp; Reliability Engineering:</strong> Built modular backend services adhering to SOLID principles, clean architecture, and defensive programming with comprehensive unit testing, reducing overall production system error rates by <strong>20%</strong>.</li>
-          <li><strong>DevOps &amp; Reproducible Pipelines:</strong> Supported automated build, testing, and deployment workflows across staging and production environments within GitHub/GitLab CI/CD pipelines.</li>
+          <li>
+            <strong>High-Availability Enterprise Systems &amp; Data Governance:</strong> Spearheaded
+            full-lifecycle development for mission-critical enterprise web applications, enforcing
+            strict compliance with data-integrity, security, and system availability standards.
+          </li>
+          <li>
+            <strong>Database Optimization &amp; Large Dataset Querying:</strong> Refactored data
+            access layers and optimized complex Microsoft SQL Server queries, stored procedures, and
+            indexing strategies, achieving a <strong>25% improvement</strong> in page load speeds
+            and API response latency during peak production loads.
+          </li>
+          <li>
+            <strong>Automated Diagnostic Tooling &amp; Fault Tolerance:</strong> Engineered
+            automated error recovery workflows and structured logging mechanisms in C#, enhancing
+            application resilience and reducing maintenance/debugging turnaround time by
+            <strong>40%</strong>.
+          </li>
+          <li>
+            <strong>High-Performance API Architecture:</strong> Designed and consumed scalable
+            RESTful Web APIs using ASP.NET Core, enabling reliable data exchange across distributed
+            third-party and client-facing services.
+          </li>
+          <li>
+            <strong>Code Quality &amp; Reliability Engineering:</strong> Built modular backend
+            services adhering to SOLID principles, clean architecture, and defensive programming
+            with comprehensive unit testing, reducing overall production system error rates by
+            <strong>20%</strong>.
+          </li>
+          <li>
+            <strong>DevOps &amp; Reproducible Pipelines:</strong> Supported automated build,
+            testing, and deployment workflows across staging and production environments within
+            GitHub/GitLab CI/CD pipelines.
+          </li>
         </ul>
+      </article>
+    </section>
+
+    <!-- Academic & Data Science Alignment -->
+    <section id="alignment" aria-labelledby="alignment-heading">
+      <div class="section-header">
+        <h2 id="alignment-heading" class="section-title">Academic &amp; Data Science Focus Areas</h2>
+        <span class="section-tag">03 / OsloMet M.Sc. Alignment</span>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <h3 class="pillar-title">1. Big Data &amp; Database Architecture</h3>
+          <p class="pillar-desc">
+            Practical experience designing normalized relational schemas, tuning complex SQL queries,
+            indexing high-volume tables, and ensuring low-latency execution across large enterprise
+            datasets.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <h3 class="pillar-title">2. Automated Analysis &amp; Tooling</h3>
+          <p class="pillar-desc">
+            Proven capability in programming reusable software tools, declarative LINQ data
+            transformations, automated error recovery pipelines, and structured telemetry/logging
+            systems.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <h3 class="pillar-title">3. Data Governance, Ethics &amp; Security</h3>
+          <p class="pillar-desc">
+            Deep commitment to data protection, Row-Level Security, automated schema validation,
+            defensive programming, and regulatory compliance within transactional systems.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <h3 class="pillar-title">4. Mathematical &amp; Algorithmic Rigor</h3>
+          <p class="pillar-desc">
+            Strong academic grounding in computer science algorithms, distributed systems, and
+            mathematical instruction, translating theoretical methods into reliable production
+            software.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- Featured Data-Intensive Project -->
-    <section id="projects">
+    <!-- Education -->
+    <section id="education" aria-labelledby="education-heading">
       <div class="section-header">
-        <h2 class="section-title">Featured Systems &amp; Data Architecture Project</h2>
-        <span class="section-tag">03 / Architecture</span>
+        <h2 id="education-heading" class="section-title">Education &amp; Academic Background</h2>
+        <span class="section-tag">04 / Academic</span>
       </div>
-
-      <div class="card">
+      <article class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">Bus-Sewa Enterprise Management System</h3>
-            <p class="card-org">Full-Stack Data-Intensive Transactional Platform</p>
+            <h3 class="card-title">
+              Bachelor of Science in Computer Science and Information Technology (B.Sc. CSIT)
+            </h3>
+            <p class="card-org">Patan Multiple Campus, Tribhuvan University — Kathmandu, Nepal</p>
           </div>
-          <span class="card-date">Enterprise Architecture</span>
+          <span class="card-date">07/2017 – 07/2021</span>
         </div>
         <ul class="achievement-list">
-          <li><strong>Data-Intensive Workflow Engineering:</strong> Architected a full-stack enterprise web application engineered to process high-concurrency transactional business workflows with strict consistency guarantees.</li>
-          <li><strong>Relational Schema &amp; High-Throughput Query Design:</strong> Designed normalized SQL schemas and high-throughput query interfaces, cutting end-to-end transaction processing times by <strong>50%</strong>.</li>
-          <li><strong>Automated Data Validation &amp; Resilience:</strong> Implemented modular service layers, automated input/state validation pipelines, and secure RESTful API endpoints to safeguard transactional data integrity.</li>
+          <li>
+            <strong>Core Academic Focus:</strong> Software engineering methodologies, relational
+            database design and management, algorithms and data structures, and distributed systems
+            architecture.
+          </li>
+          <li>
+            <strong>Quantitative &amp; Systems Foundation:</strong> Completed rigorous coursework
+            integrating statistical methods, discrete mathematics, systems programming in C, and
+            object-oriented software design.
+          </li>
         </ul>
-      </div>
+      </article>
     </section>
 
-    <!-- Technical Skills -->
-    <section id="skills">
+    <!-- Technical Competencies -->
+    <section id="skills" aria-labelledby="skills-heading">
       <div class="section-header">
-        <h2 class="section-title">Technical Competencies</h2>
-        <span class="section-tag">04 / Toolkit</span>
+        <h2 id="skills-heading" class="section-title">Technical Competencies</h2>
+        <span class="section-tag">05 / Toolkit</span>
       </div>
 
       <div class="skills-grid">
@@ -707,70 +1016,76 @@
           <h3 class="skill-group-title">Database &amp; Data Engineering</h3>
           <div class="skill-tags">
             <span class="skill-tag">Microsoft SQL Server</span>
+            <span class="skill-tag">PostgreSQL &amp; RLS</span>
             <span class="skill-tag">Relational Modeling</span>
             <span class="skill-tag">Query Performance Tuning</span>
-            <span class="skill-tag">Stored Procedures</span>
-            <span class="skill-tag">Entity Framework / EF Core</span>
-            <span class="skill-tag">LINQ Data Querying</span>
+            <span class="skill-tag">Entity Framework / SQLAlchemy</span>
+            <span class="skill-tag">Redis &amp; Pub/Sub</span>
           </div>
         </div>
 
         <div class="skill-group">
           <h3 class="skill-group-title">Backend &amp; Systems Programming</h3>
           <div class="skill-tags">
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">.NET Core / .NET 6+</span>
-            <span class="skill-tag">ASP.NET Core MVC</span>
-            <span class="skill-tag">RESTful Web APIs</span>
+            <span class="skill-tag">C# / .NET 6+</span>
+            <span class="skill-tag">ASP.NET Core Web API</span>
+            <span class="skill-tag">Python / FastAPI (Async)</span>
+            <span class="skill-tag">REST &amp; WebSockets</span>
             <span class="skill-tag">Asynchronous Programming</span>
             <span class="skill-tag">C Programming</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3 class="skill-group-title">Software Architecture &amp; Quality</h3>
+          <h3 class="skill-group-title">Software Architecture &amp; Security</h3>
           <div class="skill-tags">
-            <span class="skill-tag">SOLID Design Principles</span>
-            <span class="skill-tag">Clean Architecture</span>
-            <span class="skill-tag">Object-Oriented Design (OOD)</span>
-            <span class="skill-tag">Automated Unit Testing</span>
-            <span class="skill-tag">Secure Coding &amp; Data Protection</span>
+            <span class="skill-tag">SOLID &amp; Clean Architecture</span>
+            <span class="skill-tag">Multi-Tenant Isolation</span>
+            <span class="skill-tag">OWASP API Security</span>
+            <span class="skill-tag">Automated Unit &amp; Pytest</span>
+            <span class="skill-tag">Idempotency &amp; Concurrency</span>
             <span class="skill-tag">Root Cause Analysis</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h3 class="skill-group-title">DevOps, Web &amp; Agile Practices</h3>
+          <h3 class="skill-group-title">Frontend, DevOps &amp; Agile</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Git &amp; GitHub/GitLab CI/CD</span>
-            <span class="skill-tag">Docker Basics</span>
-            <span class="skill-tag">AWS Cloud Fundamentals</span>
-            <span class="skill-tag">JavaScript / React.js</span>
-            <span class="skill-tag">HTML5 &amp; CSS3</span>
+            <span class="skill-tag">Next.js 15 / React / TypeScript</span>
+            <span class="skill-tag">Git &amp; GitHub Actions CI/CD</span>
+            <span class="skill-tag">Docker &amp; Compose</span>
+            <span class="skill-tag">Cloudflare DNS &amp; Edge</span>
+            <span class="skill-tag">HTML5 &amp; CSS Variables</span>
             <span class="skill-tag">Scrum / Kanban</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Certifications, Community Leadership & Languages -->
-    <section id="leadership">
+    <!-- Certifications & Community Leadership -->
+    <section id="leadership" aria-labelledby="leadership-heading">
       <div class="section-header">
-        <h2 class="section-title">Certifications, Teaching &amp; Community Leadership</h2>
-        <span class="section-tag">05 / Academic &amp; Civic</span>
+        <h2 id="leadership-heading" class="section-title">
+          Certifications, Teaching &amp; Community Leadership
+        </h2>
+        <span class="section-tag">06 / Academic &amp; Civic</span>
       </div>
 
       <div class="split-grid">
-        <div class="card">
+        <article class="card">
           <div class="card-header">
             <h3 class="card-title">Professional Certifications</h3>
           </div>
           <ul class="achievement-list">
-            <li><strong>MERN Stack Developer Certification</strong> — Deerwalk Institute of Technology</li>
-            <li><strong>C Programming &amp; Systems Development</strong> — New Horizon Institute</li>
+            <li>
+              <strong>MERN Stack Developer Certification</strong> — Deerwalk Institute of Technology
+            </li>
+            <li>
+              <strong>C Programming &amp; Systems Development</strong> — New Horizon Institute
+            </li>
           </ul>
 
-          <div class="card-header" style="margin-top: 1.4rem;">
+          <div class="card-header" style="margin-top: 24px;">
             <h3 class="card-title">Languages</h3>
           </div>
           <div class="skill-tags">
@@ -778,43 +1093,61 @@
             <span class="skill-tag">Nepali (Native)</span>
             <span class="skill-tag">Hindi (Fluent)</span>
           </div>
-        </div>
+        </article>
 
-        <div class="card">
+        <article class="card">
           <div class="card-header">
             <h3 class="card-title">Teaching &amp; Community Leadership</h3>
           </div>
           <ul class="achievement-list">
             <li>
-              <strong>Technical &amp; Mathematical Tutoring (2024–2025):</strong> Actively tutored mathematical and technical computing subjects at the <em>Rotaract Club of Patan</em>, translating complex quantitative concepts into clear, actionable knowledge for students.
+              <strong>Technical &amp; Mathematical Tutoring (2024–2025):</strong> Actively tutored
+              mathematical and technical computing subjects at the
+              <em>Rotaract Club of Patan</em>, translating complex quantitative concepts into clear,
+              actionable knowledge for students.
             </li>
             <li>
-              <strong>Healthcare Program Coordination:</strong> Directed logistics and cross-team coordination for community health initiatives, including the Dental Checkup &amp; Awareness Program and the Breast Cancer Awareness drive at <em>Rotaract Baneshwor Royal</em>.
+              <strong>Healthcare Program Coordination:</strong> Directed logistics and cross-team
+              coordination for community health initiatives, including the Dental Checkup &amp;
+              Awareness Program and the Breast Cancer Awareness drive at
+              <em>Rotaract Baneshwor Royal</em>.
             </li>
           </ul>
-        </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Suprim Babu Aryal &middot; Academic CV &amp; Systems Portfolio &middot; Built with semantic HTML5 &amp; embedded CSS</p>
+    <p>
+      &copy; 2026 Suprim Babu Aryal &middot; Kathmandu, Nepal &middot; Hosted on GitHub Pages &amp;
+      Cloudflare
+    </p>
   </footer>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeText = document.getElementById('themeText');
-    const rootEl = document.documentElement;
+    (function () {
+      var themeToggle = document.getElementById("themeToggle");
+      var themeText = document.getElementById("themeText");
+      var rootEl = document.documentElement;
 
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = rootEl.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      rootEl.setAttribute('data-theme', nextTheme);
-      themeIcon.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
-      themeText.textContent = nextTheme === 'dark' ? 'Light' : 'Dark';
-    });
+      function syncLabel() {
+        var current = rootEl.getAttribute("data-theme") || "dark";
+        themeText.textContent = current === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      syncLabel();
+
+      themeToggle.addEventListener("click", function () {
+        var current = rootEl.getAttribute("data-theme") || "dark";
+        var next = current === "dark" ? "light" : "dark";
+        rootEl.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("suprim_portfolio_theme", next);
+        } catch (e) {}
+        syncLabel();
+      });
+    })();
   </script>
 </body>
 </html>
-
