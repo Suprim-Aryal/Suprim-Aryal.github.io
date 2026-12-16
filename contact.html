@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Contact Suprim Babu Aryal — Systems Engineer based in Kathmandu, Nepal."
+  />
+  <title>Contact | Suprim Babu Aryal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("suprim_portfolio_theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span>Suprim Babu Aryal</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="credentials.html">Credentials</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeText">Light Mode</span>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="credentials.html">Credentials</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-intro">
+      <div>
+        <h1>Contact</h1>
+        <p>
+          Open to discussions around backend systems architecture, database engineering, academic
+          collaborations, and full-stack product builds.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <h2 class="card-title">Direct Channels</h2>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-label">Email</span>
+          <a href="mailto:suprimaryal5@gmail.com" class="meta-value">suprimaryal5@gmail.com</a>
+        </div>
+        <div class="meta-row" style="margin-top: 12px;">
+          <span class="meta-label">LinkedIn</span>
+          <a
+            href="https://linkedin.com/in/suprim-aryal/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="meta-value"
+          >
+            linkedin.com/in/suprim-aryal
+          </a>
+        </div>
+        <div class="meta-row" style="margin-top: 12px;">
+          <span class="meta-label">GitHub</span>
+          <a
+            href="https://github.com/Suprim-Aryal"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="meta-value"
+          >
+            github.com/Suprim-Aryal
+          </a>
+        </div>
+        <div class="meta-row" style="margin-top: 12px;">
+          <span class="meta-label">Location</span>
+          <span class="meta-value">Kathmandu, Nepal (UTC+05:45)</span>
+        </div>
+      </article>
+
+      <article class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <h2 class="card-title">Quick Actions</h2>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+          Reach out directly by email with context on your project, research topic, or engineering
+          role.
+        </p>
+        <div class="hero-cta-row">
+          <a
+            href="mailto:suprimaryal5@gmail.com?subject=Engineering%20Inquiry%20via%20suprimaryal.com.np"
+            class="btn btn-primary"
+          >
+            Send Email
+          </a>
+          <a href="projects.html" class="btn">Review Projects</a>
+          <a href="experience.html" class="btn">Review Experience</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Suprim Babu Aryal &middot; Kathmandu, Nepal</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="credentials.html">Credentials</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Flagship systems engineering projects by Suprim Babu Aryal — Ledger-Wala, Chulo, and Bus-Sewa."
+  />
+  <title>Projects | Suprim Babu Aryal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("suprim_portfolio_theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span>Suprim Babu Aryal</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="credentials.html">Credentials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeText">Light Mode</span>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="credentials.html">Credentials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-intro">
+      <div>
+        <h1>Systems &amp; Architecture Projects</h1>
+        <p>
+          End-to-end backend, database, and full-stack platforms engineered around strict data
+          consistency, security governance, and real-time operational workflows.
+        </p>
+      </div>
+      <a href="https://github.com/Suprim-Aryal" target="_blank" rel="noopener noreferrer" class="btn">
+        GitHub Profile
+      </a>
+    </div>
+
+    <!-- Flagship 1: Ledger-Wala -->
+    <article id="ledger-wala" class="card flagship-card accent-blue">
+      <div>
+        <div class="card-header" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="card-title">Ledger-Wala — Double-Entry Accounting &amp; MCP Platform</h2>
+            <p class="card-org">
+              PostgreSQL-Enforced Financial Ledger, REST API &amp; AI Agent Connector
+            </p>
+          </div>
+          <span class="card-date">2026</span>
+        </div>
+
+        <ul class="achievement-list">
+          <li>
+            <strong>Commit-Time Balance Integrity:</strong> Built exact
+            <code>NUMERIC(18, 4)</code> monetary schemas with deferred PostgreSQL constraint
+            trigger <code>trg_verify_journal_balance</code> rejecting unbalanced journal entries at
+            the database layer.
+          </li>
+          <li>
+            <strong>Immutable Audit &amp; Non-Destructive Reversals:</strong> Implemented
+            idempotent posting via <code>idempotency_key</code>, offsetting reversal entries for
+            voids, and an append-only <code>audit_logs</code> table protected by
+            <code>trg_audit_logs_immutable</code>.
+          </li>
+          <li>
+            <strong>Native Model Context Protocol (MCP):</strong> Exposed 7 accounting tools, 2
+            live ledger resources, and a monthly close prompt over Streamable HTTP
+            (<code>/mcp</code>) and local <code>stdio</code>, sharing one service layer with
+            FastAPI.
+          </li>
+          <li>
+            <strong>Zero-Trust Auth &amp; Multi-Page Workspace:</strong> Secured with Argon2id
+            password hashing, HttpOnly JWT sessions, scoped HMAC-SHA256 Bearer keys
+            (<code>READ_ONLY</code> / <code>READ_WRITE</code>), Scalar OpenAPI 3.1 docs, and a
+            multi-page React + TypeScript accounting UI.
+          </li>
+        </ul>
+
+        <div class="tech-row">
+          <span class="tech-chip">FastAPI (Async)</span>
+          <span class="tech-chip">PostgreSQL 16 Triggers</span>
+          <span class="tech-chip">Model Context Protocol</span>
+          <span class="tech-chip">React + TypeScript</span>
+          <span class="tech-chip">Alembic + SQLAlchemy</span>
+          <span class="tech-chip">Docker</span>
+        </div>
+      </div>
+
+      <figure class="flagship-media">
+        <img
+          src="images/ledger-wala-preview.jpg"
+          alt="Ledger-Wala minimalist precision balance scale and architectural financial ledger"
+          loading="lazy"
+        />
+        <figcaption class="flagship-caption">
+          Ledger-Wala · Double-Entry Accounting, Trial Balance, P&amp;L &amp; MCP
+        </figcaption>
+      </figure>
+    </article>
+
+    <!-- Flagship 2: Chulo -->
+    <article id="chulo" class="card flagship-card accent-warm">
+      <div>
+        <div class="card-header" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="card-title">Chulo (चुलो) — QR Table Ordering, KDS &amp; Counter POS</h2>
+            <p class="card-org" style="color: var(--accent-warm);">
+              Contemporary Nepali Restaurant &amp; Multi-Tenant SaaS Architecture
+            </p>
+          </div>
+          <span class="card-date">2026</span>
+        </div>
+
+        <ul class="achievement-list">
+          <li>
+            <strong>PostgreSQL Row-Level Security (RLS):</strong> Enforced strict multi-tenant
+            isolation across 15+ tenant tables using transaction-local
+            <code>app.tenant_id</code> policies and a non-superuser runtime database role.
+          </li>
+          <li>
+            <strong>Real-Time Kitchen &amp; Counter Sync:</strong> Engineered pre-handshake
+            single-use Redis WebSocket tickets, Redis Pub/Sub event fan-out across 5 kitchen
+            stations, and sliding-window rate limiting.
+          </li>
+          <li>
+            <strong>Financial &amp; Auth Hardening:</strong> Built minor-unit (<em>paisa</em>)
+            consolidated table billing with <code>Idempotency-Key</code> guards, Argon2 password
+            hashing, rotating HttpOnly refresh token families, and CSRF double-submit protection.
+          </li>
+          <li>
+            <strong>Editorial Scroll-Driven Experience:</strong> Crafted a 60-frame scroll-animated
+            landing showcase in Next.js 15 &amp; TypeScript with Dark/Light theme tokens and full
+            <code>prefers-reduced-motion</code> compliance.
+          </li>
+        </ul>
+
+        <div class="tech-row">
+          <span class="tech-chip">FastAPI (Async)</span>
+          <span class="tech-chip">PostgreSQL 16 RLS</span>
+          <span class="tech-chip">Redis 7 + ARQ</span>
+          <span class="tech-chip">Next.js 15 + TypeScript</span>
+          <span class="tech-chip">WebSockets</span>
+          <span class="tech-chip">Docker Compose</span>
+        </div>
+      </div>
+
+      <figure class="flagship-media">
+        <img
+          src="images/chulo-preview.jpg"
+          alt="Chulo Nepali culinary showcase featuring hammered brass thali platter, steaming momo, and Himalayan spices"
+          loading="lazy"
+        />
+        <figcaption class="flagship-caption">
+          Chulo · Patan Chiya &amp; Chulo (NPR / Asia/Kathmandu)
+        </figcaption>
+      </figure>
+    </article>
+
+    <!-- Project 3: Bus-Sewa -->
+    <article id="bus-sewa" class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Bus-Sewa Enterprise Management System</h2>
+          <p class="card-org">Full-Stack Data-Intensive Transactional Platform</p>
+        </div>
+        <span class="card-date">Enterprise Architecture</span>
+      </div>
+      <ul class="achievement-list">
+        <li>
+          <strong>Data-Intensive Workflow Engineering:</strong> Architected a full-stack enterprise
+          web application engineered to process high-concurrency transactional business workflows
+          with strict consistency guarantees.
+        </li>
+        <li>
+          <strong>Relational Schema &amp; High-Throughput Query Design:</strong> Designed normalized
+          SQL schemas and high-throughput query interfaces, cutting end-to-end transaction
+          processing times by <strong>50%</strong>.
+        </li>
+        <li>
+          <strong>Automated Data Validation &amp; Resilience:</strong> Implemented modular service
+          layers, automated input/state validation pipelines, and secure RESTful API endpoints to
+          safeguard transactional data integrity.
+        </li>
+      </ul>
+      <div class="tech-row">
+        <span class="tech-chip">Relational SQL</span>
+        <span class="tech-chip">RESTful APIs</span>
+        <span class="tech-chip">Modular Services</span>
+        <span class="tech-chip">High-Concurrency Transactions</span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Suprim Babu Aryal &middot; Kathmandu, Nepal</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="credentials.html">Credentials</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
