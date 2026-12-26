@@ -265,38 +265,92 @@
       </figure>
     </article>
 
-    <!-- Project 3: Bus-Sewa -->
-    <article id="bus-sewa" class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Bus-Sewa Enterprise Management System</h2>
-          <p class="card-org">Full-Stack Data-Intensive Transactional Platform</p>
+    <!-- Flagship 3: Bus-Sewa -->
+    <article id="bus-sewa" class="card flagship-card accent-orange">
+      <div>
+        <div class="card-header" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="card-title">Bus-Sewa — Intercity Bus Ticketing &amp; Seat-Locking Platform</h2>
+            <p class="card-org">
+              Hardened Django 5.2 Transactional Booking Engine &amp; Live 2x2 Cabin Maps
+            </p>
+          </div>
+          <span class="card-date">2026</span>
         </div>
-        <span class="card-date">Enterprise Architecture</span>
+
+        <ul class="achievement-list">
+          <li>
+            <strong>Atomic Seat-Locking Concurrency:</strong> Wrapped seat holds and checkout
+            confirmations inside <code>transaction.atomic()</code> with
+            <code>select_for_update()</code> row locks, preventing double-booking across
+            concurrent passengers.
+          </li>
+          <li>
+            <strong>Tamper-Proof Checkout &amp; IDOR Prevention:</strong> Enforced server-side fare
+            computation bound to session via <code>HMAC-SHA256</code>
+            (<code>hmac.compare_digest</code>), strict owner-scoped <code>POST</code> ticket
+            cancellations, staff-only fleet manifests, and zero-PII public schedule feeds.
+          </li>
+          <li>
+            <strong>Defense-in-Depth Auth &amp; Security Headers:</strong> Hardened with password
+            strength validators, anti-enumeration resets, cache-backed IP rate limiting,
+            <code>HttpOnly/Secure/SameSite=Lax</code> cookies, and strict
+            <code>Content-Security-Policy</code>, <code>HSTS</code>, and <code>X-Frame-Options</code>
+            middleware.
+          </li>
+          <li>
+            <strong>Editorial Transit UI:</strong> Redesigned in a high-contrast Colour Chapters
+            system with a live interactive boarding-pass fare builder, corridor preview index, and
+            real-time 2x2 seat selection modal.
+          </li>
+        </ul>
+
+        <div class="tech-row">
+          <span class="tech-chip">Django 5.2 LTS</span>
+          <span class="tech-chip">Python 3.12</span>
+          <span class="tech-chip">HMAC-SHA256 Checkout</span>
+          <span class="tech-chip">Gunicorn + WhiteNoise</span>
+          <span class="tech-chip">Cloudflare Tunnel</span>
+        </div>
+
+        <div class="hero-cta-row" style="margin-top: 16px;">
+          <a
+            href="https://bussewa.suprimaryal.com.np"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Open Live App
+          </a>
+          <a
+            href="https://bussewa.suprimaryal.com.np/bus/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Live Seat Maps
+          </a>
+          <a
+            href="https://bussewa.suprimaryal.com.np/accounts/login/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Demo Login
+          </a>
+        </div>
       </div>
-      <ul class="achievement-list">
-        <li>
-          <strong>Data-Intensive Workflow Engineering:</strong> Architected a full-stack enterprise
-          web application engineered to process high-concurrency transactional business workflows
-          with strict consistency guarantees.
-        </li>
-        <li>
-          <strong>Relational Schema &amp; High-Throughput Query Design:</strong> Designed normalized
-          SQL schemas and high-throughput query interfaces, cutting end-to-end transaction
-          processing times by <strong>50%</strong>.
-        </li>
-        <li>
-          <strong>Automated Data Validation &amp; Resilience:</strong> Implemented modular service
-          layers, automated input/state validation pipelines, and secure RESTful API endpoints to
-          safeguard transactional data integrity.
-        </li>
-      </ul>
-      <div class="tech-row">
-        <span class="tech-chip">Relational SQL</span>
-        <span class="tech-chip">RESTful APIs</span>
-        <span class="tech-chip">Modular Services</span>
-        <span class="tech-chip">High-Concurrency Transactions</span>
-      </div>
+
+      <figure class="flagship-media">
+        <img
+          src="images/bus-sewa-preview.jpg"
+          alt="Bus-Sewa modern tourist coach navigating a twilight Himalayan mountain highway in Nepal"
+          loading="lazy"
+        />
+        <figcaption class="flagship-caption">
+          Bus-Sewa · Nepal Intercity Highway Corridors (NPR / Asia/Kathmandu)
+        </figcaption>
+      </figure>
     </article>
   </main>
 
